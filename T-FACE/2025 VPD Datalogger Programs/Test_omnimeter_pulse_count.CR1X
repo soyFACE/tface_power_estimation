@@ -1,0 +1,59 @@
+'CR1000X Series Datalogger
+'The datalogger type listed on line 1 determines the default instruction set,
+'compiler, and help files used for a program that uses the .DLD or .CRB program
+'extension. These options can also be set using the Set Datalogger Type dialog box
+'(CRBasic Editor|Tools|Set Datalogger Type).
+
+'For programming tips, copy this address to your browser
+'search window:https://www.campbellsci.com/videos/datalogger-programming
+
+'To create a different opening program template, type in new
+'instructions and select Template | Save as Default Template
+
+'Date:
+'Program author:
+
+'Declare Constants
+'Example:
+'CONST PI = 3.141592654
+
+'Declare Variables and Units 
+Public Batt_Volt
+Public KW_Hr
+
+Units Batt_Volt=Volts
+Units KW_Hr=KW*Hr
+
+
+'Declare Private Variables
+'Example:
+'Dim Counter
+
+'Define Subroutines
+'Sub
+	'EnterSub instructions here
+'EndSub
+
+'Define Data Tables
+DataTable(Table1,True,-1)
+  DataInterval(0,1,Min,0)
+  Sample(1,KW_Hr,FP2)
+  Totalize(1,KW_Hr,FP2,False)
+
+EndTable
+
+'Main Program
+BeginProg
+'zero all pulse counters before starting program
+  PulseCountReset
+  Scan(5,Sec,1,0)
+    'Default Datalogger Battery Voltage measurement Batt_Volt:
+    Battery(Batt_Volt)
+    'Omnimeter 1 v.3 pulse measurement. 800 pulses/KW*Hr - value is not adjusted here:
+    PulseCount(KW_Hr,1,P1,1,0,1,0)
+    'Call Data Tables and Store Data
+    CallTable(Table1)
+  NextScan
+EndProg
+
+
